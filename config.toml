@@ -1,0 +1,50 @@
+# config.toml — Configuration autoresearch
+
+# ── Fichier cible ─────────────────────────────────────────────────────────────
+target_file = "train.py"
+
+# ── Commande d'expérience ─────────────────────────────────────────────────────
+# La commande dont la sortie contient la métrique
+run_command = "uv run train.py"
+
+# ── Métrique ──────────────────────────────────────────────────────────────────
+# Regex Python pour extraire la valeur numérique de la sortie
+metric_pattern = 'val_bpb:\s*([\d.]+)'
+
+# "lower" = on cherche à minimiser | "higher" = on cherche à maximiser
+metric_direction = "lower"
+
+# ── Budget temps ──────────────────────────────────────────────────────────────
+# Secondes max par expérience (0 = illimité, le process se termine lui-même)
+time_budget_seconds = 300
+
+# ── Iterations ────────────────────────────────────────────────────────────────
+# 0 = infini (Ctrl+C pour arrêter)
+max_iterations = 100
+
+# ── Baseline ──────────────────────────────────────────────────────────────────
+# Nombre de runs pour établir la métrique de référence et le bruit
+baseline_runs = 3
+
+# ── Seuils ────────────────────────────────────────────────────────────────────
+# % d'amélioration minimum pour qu'un changement soit "gardé"
+min_improvement_pct = 0.1
+
+# Ratio amélioration/bruit minimum (2.0 = amélioration 2x supérieure au bruit)
+confidence_threshold = 2.0
+
+# ── Modèle Claude ─────────────────────────────────────────────────────────────
+model = "claude-sonnet-4-20250514"
+max_tokens = 4096
+temperature = 1.0
+
+# ── Fichiers ──────────────────────────────────────────────────────────────────
+goal_file    = "GOAL.md"
+results_file = "autoresearch.jsonl"
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+# true = rollback via git reset | false = rollback via copie fichier
+use_git = true
+
+# Tag pour nommer la branche (ex: "apr22") — auto si vide
+run_tag = ""
